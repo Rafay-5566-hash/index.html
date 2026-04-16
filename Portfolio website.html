@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdul Rafay | Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- DevIcons -->
+    <link href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neon-green: #77FF77;
+            --neon-green-dim: rgba(119, 255, 119, 0.1);
+            --bg-black: #050505;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(119, 255, 119, 0.15);
+        }
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-black);
+            color: #fff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        .font-mono { 
+            font-family: 'JetBrains Mono', monospace; 
+        }
+
+        /* Animated Background Gradient */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(119, 255, 119, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(119, 255, 119, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(119, 255, 119, 0.02) 0%, transparent 70%);
+            z-index: -1;
+            animation: gradientShift 20s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--neon-green);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Profile Image Frame with Glow */
+        .profile-frame {
+            position: relative;
+            border-radius: 2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            width: 100%;
+            max-width: 340px;
+            transition: all 0.4s ease;
+        }
+
+        .profile-frame::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, transparent, var(--neon-green), transparent);
+            border-radius: 2.1rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+            animation: borderGlow 3s ease-in-out infinite;
+        }
+
+        .profile-frame:hover::before {
+            opacity: 1;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+
+        .profile-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: all 0.5s ease;
+            filter: grayscale(20%);
+        }
+
+        .profile-frame:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.02);
+        }
+
+        /* Glass Card Effect */
+        .glass-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border-radius: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: var(--border-color);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 60px rgba(119, 255, 119, 0.1);
+            transform: translateY(-8px);
+        }
+
+        /* Tool Cards */
+        .tool-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.25rem;
+            padding: 1.75rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            transition: all 0.35s ease;
+            min-height: 160px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(119, 255, 119, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .tool-card:hover::before {
+            left: 100%;
+        }
+
+        .tool-card:hover {
+            border-color: var(--border-color);
+            background: rgba(119, 255, 119, 0.05);
+            transform: translateY(-6px);
+        }
+
+        .tool-icon-wrapper {
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            background: var(--neon-green-dim);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .tool-card:hover .tool-icon-wrapper {
+            background: rgba(119, 255, 119, 0.2);
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(119, 255, 119, 0.3);
+        }
+
+        .tool-label {
+            font-weight: 700;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: #ffffff;
+            transition: color 0.3s ease;
+        }
+
+        .tool-card:hover .tool-label {
+            color: var(--neon-green);
+        }
+
+        /* Hero Section */
+        .hero-banner {
+            background: 
+                linear-gradient(135deg, rgba(5,5,5,0.95) 0%, rgba(10,10,10,0.98) 100%),
+                url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1920') center/cover;
+            border: 1px solid var(--border-color);
+            border-radius: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(119, 255, 119, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Contact Cards */
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            padding: 1.5rem;
+            background: linear-gradient(145deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border-radius: 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.35s ease;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: var(--neon-green);
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .contact-card:hover {
+            border-color: var(--border-color);
+            background: rgba(119, 255, 119, 0.06);
+            transform: translateX(8px);
+        }
+
+        .contact-icon-box {
+            width: 56px;
+            height: 56px;
+            min-width: 56px;
+            border-radius: 16px;
+            background: var(--neon-green-dim);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover .contact-icon-box {
+            background: rgba(119, 255, 119, 0.2);
+            transform: scale(1.1);
+            box-shadow: 0 0 25px rgba(119, 255, 119, 0.4);
+        }
+
+        .contact-icon-box svg {
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover .contact-icon-box svg {
+            stroke: #000;
+            filter: drop-shadow(0 0 5px rgba(0,0,0,0.5));
+        }
+
+        /* Section Styling */
+        .section-line {
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-green), transparent);
+            width: 100px;
+            margin-bottom: 1.25rem;
+            position: relative;
+        }
+
+        .section-line::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 4px;
+            background: var(--neon-green);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-green);
+        }
+
+        .skill-tag {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 1.25rem 1.5rem;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--border-color);
+            background: rgba(119, 255, 119, 0.08);
+            transform: translateX(5px);
+        }
+
+        .skill-tag i {
+            transition: transform 0.3s ease;
+        }
+
+        .skill-tag:hover i {
+            transform: scale(1.2);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-header-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--neon-green);
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            white-space: nowrap;
+            font-weight: 600;
+        }
+
+        .section-header-line {
+            flex-grow: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(119, 255, 119, 0.3), transparent);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            position: relative;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--neon-green);
+            border: 1px solid var(--border-color);
+            padding: 0.875rem 2rem;
+            border-radius: 9999px;
+            background: transparent;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--neon-green);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn-primary:hover {
+            color: #000;
+            border-color: var(--neon-green);
+            box-shadow: 0 0 30px rgba(119, 255, 119, 0.4);
+        }
+
+        .btn-primary:hover::before {
+            opacity: 1;
+        }
+
+        .btn-primary i {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-primary:hover i {
+            transform: translateX(3px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 5, 5, 0.98);
+            z-index: 1000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2.5rem;
+            padding: 2rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        .mobile-menu.active { 
+            display: flex; 
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .mobile-menu a {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: #fff;
+            text-decoration: none;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-green);
+            transition: width 0.3s ease;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--neon-green);
+        }
+
+        .mobile-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* DevIcons Styling */
+        [class*="devicon-"] {
+            font-size: 40px;
+            color: var(--neon-green);
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 8px rgba(119, 255, 119, 0.3));
+        }
+
+        .tool-card:hover [class*="devicon-"] {
+            filter: drop-shadow(0 0 15px rgba(119, 255, 119, 0.6));
+            transform: scale(1.1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-green);
+        }
+
+        /* Text Selection */
+        ::selection {
+            background: var(--neon-green);
+            color: #000;
+        }
+
+        /* Typing Animation for Hero */
+        .typing-text {
+            border-right: 3px solid var(--neon-green);
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 3.5s steps(30) infinite, blink 0.7s step-end infinite;
+            max-width: fit-content;
+        }
+
+        @keyframes typing {
+            0%, 100% { width: 0; }
+            30%, 70% { width: 100%; }
+        }
+
+        @keyframes blink {
+            0%, 100% { border-color: transparent; }
+            50% { border-color: var(--neon-green); }
+        }
+
+        /* Pulse Animation */
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(119, 255, 119, 0.2); }
+            50% { box-shadow: 0 0 40px rgba(119, 255, 119, 0.5); }
+        }
+
+        .pulse {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        /* Urdu Text Support */
+        .urdu-text {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            direction: rtl;
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--neon-green);
+            margin-bottom: 1rem;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 3px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .loader-progress {
+            height: 100%;
+            width: 0%;
+            background: var(--neon-green);
+            border-radius: 9999px;
+            animation: loading 2s ease-in-out forwards;
+        }
+
+        @keyframes loading {
+            to { width: 100%; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 selection:bg-[#77FF77] selection:text-black">
+
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">AR_</div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animated Background -->
+    <div class="bg-gradient"></div>
+    
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="max-w-7xl mx-auto flex justify-between items-center mb-20 relative z-50" data-aos="fade-down">
+        <a href="#" class="text-2xl font-black tracking-tighter font-mono hover:opacity-80 transition-opacity">
+            AR<span class="text-[#77FF77]">_</span>
+        </a>
+        
+        <div class="hidden md:flex gap-12 font-mono text-[13px] uppercase tracking-[0.3em] text-gray-400">
+            <a href="#about" class="hover:text-[#77FF77] transition-colors relative group">
+                Intro
+                <span class="absolute -bottom-2 left-0 w-0 h-0.5 bg-[#77FF77] transition-all group-hover:w-full"></span>
+            </a>
+            <a href="#skills" class="hover:text-[#77FF77] transition-colors relative group">
+                Services
+                <span class="absolute -bottom-2 left-0 w-0 h-0.5 bg-[#77FF77] transition-all group-hover:w-full"></span>
+            </a>
+            <a href="#toolbox" class="hover:text-[#77FF77] transition-colors relative group">
+                Stack
+                <span class="absolute -bottom-2 left-0 w-0 h-0.5 bg-[#77FF77] transition-all group-hover:w-full"></span>
+            </a>
+        </div>
+        
+        <a href="#connect" class="hidden md:block btn-primary pulse">
+            <i data-lucide="message-circle" class="w-3 h-3"></i>
+            Let's Talk
+        </a>
+        
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden flex flex-col gap-1.5 cursor-pointer p-2" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+            <span class="w-6 h-0.5 bg-[#77FF77] transition-all"></span>
+            <span class="w-6 h-0.5 bg-[#77FF77] transition-all"></span>
+            <span class="w-6 h-0.5 bg-[#77FF77] transition-all"></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#about" onclick="toggleMobileMenu()">Intro</a>
+        <a href="#skills" onclick="toggleMobileMenu()">Services</a>
+        <a href="#toolbox" onclick="toggleMobileMenu()">Stack</a>
+        <a href="#connect" onclick="toggleMobileMenu()">Contact</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto space-y-40">
+
+        <!-- Hero Section -->
+        <section class="hero-banner p-8 md:p-20 text-center space-y-12" data-aos="fade-up">
+            <div class="inline-flex items-center gap-2 font-mono text-[10px] text-[#77FF77] bg-[#77FF77]/10 px-5 py-2.5 rounded-full border border-[#77FF77]/20 tracking-widest uppercase" data-aos="fade-down" data-aos-delay="100">
+                <span class="w-2 h-2 bg-[#77FF77] rounded-full animate-pulse"></span>
+                Available for Projects
+            </div>
+            
+            <h1 class="text-5xl md:text-[80px] lg:text-[100px] font-extrabold tracking-tighter leading-none uppercase" data-aos="fade-up" data-aos-delay="200">
+                Developer <span class="text-[#77FF77]">&</span> Designer
+            </h1>
+            
+            <p class="text-gray-400 text-lg md:text-2xl max-w-3xl mx-auto leading-relaxed font-light" data-aos="fade-up" data-aos-delay="300">
+                Crafting high-performance <span class="text-white font-semibold">Flutter applications</span> and bringing <span class="text-white font-semibold">Brand Identities</span> to life through visual excellence. 🇵🇰
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-4" data-aos="fade-up" data-aos-delay="400">
+                <a href="#connect" class="btn-primary">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    Hire Me
+                </a>
+                <a href="#" class="btn-primary border-[#77FF77]/50 text-gray-300 hover:text-black">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    Download CV
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="flex flex-col md:flex-row items-center gap-16 py-10" data-aos="fade-up">
+            <div class="w-full md:w-1/3 flex justify-center" data-aos="fade-right">
+                <div class="profile-frame pulse">
+                    <img src="https://scontent.flyp4-1.fna.fbcdn.net/v/t39.30808-1/602978418_830488319796835_2933215908493974578_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=103&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeF3Httw7PhFZBW8twPJ9BQgAi_KyiCuwJwCL8rKIK7AnFPlUZF-ZWfsRiLK_IF2C43sLn3LaD84huH80yrCR3RM&_nc_ohc=_NEG10R1SO0Q7kNvwGZqjDe&_nc_oc=Adq8W3GDnxnECg8362d1KnT5tDYuezMu73oI7kXnd1iAySD_EJGbY9Xtdgp9cpHaMpQ&_nc_zt=24&_nc_ht=scontent.flyp4-1.fna&_nc_gid=bZ9tTMjZBXO_MZ32nEd-3g&_nc_ss=7a3a8&oh=00_Af1gSArThhHbNvyuH8xQ-7hQBYwEOuTO4tYOnMHNuTivdA&oe=69E6439F" alt="Abdul Rafay" class="object-cover">     
+                </div>
+            </div>
+            
+            <div class="w-full md:w-2/3 space-y-8 text-left" data-aos="fade-left">
+                <div class="space-y-4">
+                    <h2 class="text-4xl md:text-5xl font-bold">
+                        Hi there! 👋 I'm <span class="text-[#77FF77]">Abdul Rafay</span>
+                    </h2>
+                    <p class="font-mono text-[#77FF77] text-sm uppercase tracking-widest">
+                        🇵🇰 Based in Pakistan
+                    </p>
+                </div>
+                
+                <p class="text-gray-400 text-lg leading-relaxed">
+                    I'm a dedicated <span class="text-white font-semibold">Full-Stack Developer & Designer</span> with a passion for building digital solutions that make a difference. I specialize in creating robust and scalable mobile apps using <span class="text-[#77FF77]">Flutter</span> and visually stunning brand identities.
+                </p>
+                
+                <div class="grid grid-cols-2 gap-6 pt-4">
+                    <div class="glass-card p-5">
+                        <p class="text-3xl font-bold text-[#77FF77]">3+</p>
+                        <p class="text-gray-400 text-sm">Years Experience</p>
+                    </div>
+                    <div class="glass-card p-5">
+                        <p class="text-3xl font-bold text-[#77FF77]">50+</p>
+                        <p class="text-gray-400 text-sm">Projects Completed</p>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#" class="btn-primary">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        View Resume
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="space-y-16" data-aos="fade-up">
+            <div class="space-y-4">
+                <div class="section-line"></div>
+                <h2 class="text-4xl md:text-5xl font-bold tracking-tight uppercase">Core Skills</h2>
+                <p class="text-gray-400 max-w-2xl">What I bring to the table</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="skill-tag" data-aos="fade-up" data-aos-delay="100">
+                    <i data-lucide="layout-template" class="text-[#77FF77] w-6 h-6"></i>
+                    <div>
+                        <span class="font-bold uppercase tracking-tight block">Web Designing</span>
+                        <span class="text-gray-500 text-sm">UI/UX, Responsive Design</span>
+                    </div>
+                </div>
+                <div class="skill-tag" data-aos="fade-up" data-aos-delay="200">
+                    <i data-lucide="smartphone" class="text-[#77FF77] w-6 h-6"></i>
+                    <div>
+                        <span class="font-bold uppercase tracking-tight block">App Development</span>
+                        <span class="text-gray-500 text-sm">Flutter, Cross-Platform</span>
+                    </div>
+                </div>
+                <div class="skill-tag" data-aos="fade-up" data-aos-delay="300">
+                    <i data-lucide="palette" class="text-[#77FF77] w-6 h-6"></i>
+                    <div>
+                        <span class="font-bold uppercase tracking-tight block">Graphic Designing</span>
+                        <span class="text-gray-500 text-sm">Branding, Visual Identity</span>
+                    </div>
+                
+        </section>
+
+        <!-- Toolbox Section -->
+        <section id="toolbox" class="space-y-20" data-aos="fade-up">
+            <div class="space-y-4">
+                <div class="section-line"></div>
+                <h2 class="text-4xl md:text-5xl font-bold tracking-tight uppercase">My Toolbox</h2>
+                <p class="text-gray-400 max-w-2xl">Technologies I work with</p>
+            </div>
+
+            <!-- Frontend & Mobile -->
+            <div class="space-y-8">
+                <div class="section-header">
+                    <h3 class="section-header-title">Frontend & Mobile</h3>
+                    <div class="section-header-line"></div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 md:gap-6">
+                    <div class="tool-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="tool-icon-wrapper"><i class="devicon-flutter-plain"></i></div>
+                        <span class="tool-label">Flutter</span>
+                    </div>
+                    <div class="tool-card" data-aos="fade-up" data-aos-delay="150">
+                        <div class="tool-icon-wrapper"><i class="devicon-dart-plain"></i></div>
+                        <span class="tool-label">Dart</span>
+                    </div>
+                    <div class="tool-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="tool-icon-wrapper"><i class="devicon-html5-plain"></i></div>
+                        <span class="tool-label">HTML5</span>
+                    </div>
+                    <div class="tool-card" data-aos="fade-up" data-aos-delay="250">
+                        <div class="tool-icon-wrapper"><i class="devicon-css3-plain"></i></div>
+                        <span class="tool-label">CSS3</span>
+                    </div>
+                    <div class="tool-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="tool-icon-wrapper"><i class="devicon-javascript-plain"></i></div>
+                        <span class="tool-label">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backend & Design -->
+            <div class="space-y-8">
+                <div class="section-header">
+                    <h3 class="section-header-title">Backend & Design</h3>
+                    <div class="section-header-line"></div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 md:gap-6">
+                    <div class="tool-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="tool-icon-wrapper"><i class="devicon-firebase-plain"></i></div>
+                        <span class="tool-label">Firebase</span>
+                    </div>
+                    <div class="tool-card" data-aos="fade-up" data-aos-delay="150">
+                        <div class="tool-icon-wrapper"><i class="devicon-python-plain"></i></div>
+                        <span class="tool-label">Python</span>
+                    </div>
+                    <div class="tool-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="tool-icon-wrapper"><i class="devicon-figma-plain"></i></div>
+                        <span class="tool-label">Figma</span>
+                    </div>
+                    <div class="tool-card" data-aos="fade-up" data-aos-delay="250">
+                        <div class="tool-icon-wrapper"><i class="devicon-photoshop-plain"></i></div>
+                        <span class="tool-label">Photoshop</span>
+                    </div>
+                    <div class="tool-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="tool-icon-wrapper"><i class="devicon-illustrator-plain"></i></div>
+                        <span class="tool-label">Illustrator</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="connect" class="space-y-16 pb-20" data-aos="fade-up">
+            <div class="space-y-4">
+                <div class="section-line"></div>
+                <h2 class="text-4xl font-bold uppercase tracking-tight">Get in Touch 🤝</h2>
+                <p class="text-gray-400 max-w-2xl">Ready to start your next project? Get in touch!</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- WhatsApp -->
+                <a href="https://wa.me/923010168696" target="_blank" class="contact-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="contact-icon-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#77FF77" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-mono text-[#77FF77] uppercase tracking-widest mb-1">Direct Chat</p>
+                        <h4 class="text-xl font-bold uppercase">WhatsApp</h4>
+                    </div>
+                </a>
+
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/abdul.rafay.543409" target="_blank" class="contact-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="contact-icon-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#77FF77" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-mono text-[#77FF77] uppercase tracking-widest mb-1">Social</p>
+                        <h4 class="text-xl font-bold uppercase">Facebook</h4>
+                    </div>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/rafay_5566/" target="_blank" class="contact-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="contact-icon-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#77FF77" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-mono text-[#77FF77] uppercase tracking-widest mb-1">Visuals</p>
+                        <h4 class="text-xl font-bold uppercase">Instagram</h4>
+                    </div>
+                </a>
+
+                <!-- Email -->
+               <a href="mailto:rafaya5566@gmail.com" class="contact-card" data-aos="fade-up" data-aos-delay="250" style="display: flex; align-items: center; gap: 15px; text-decoration: none; cursor: pointer;">
+                    <div class="contact-icon-box">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#77FF77" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-mono text-[#77FF77] uppercase tracking-widest mb-1">Email Me</p>
+                        <h4 class="text-xl font-bold uppercase text-white">Gmail</h4>
+                    </div>
+                </a>
+
+                <!-- GitHub -->
+                <a href="https://github.com/Rafay-5566-hash" target="_blank" class="contact-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="contact-icon-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#77FF77" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-mono text-[#77FF77] uppercase tracking-widest mb-1">Open Source</p>
+                        <h4 class="text-xl font-bold uppercase">GitHub</h4>
+                    </div>
+                </a>
+
+                <!-- Behance -->
+                <a href="https://www.behance.net/abdulrafy3" target="_blank" class="contact-card" data-aos="fade-up" data-aos-delay="350">
+                    <div class="contact-icon-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#77FF77" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-mono text-[#77FF77] uppercase tracking-widest mb-1">Portfolio</p>
+                        <h4 class="text-xl font-bold uppercase">Behance</h4>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 text-center border-t border-white/5" data-aos="fade-up">
+        <div class="flex justify-center gap-6 mb-6">
+            <a href="#" class="text-gray-500 hover:text-[#77FF77] transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+            <a href="#" class="text-gray-500 hover:text-[#77FF77] transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+            <a href="#" class="text-gray-500 hover:text-[#77FF77] transition-colors"><i data-lucide="dribbble" class="w-5 h-5"></i></a>
+        </div>
+        <p class="font-mono text-[9px] text-gray-600 uppercase tracking-[0.8em]">
+            AR_PORTFOLIO_2026
+        </p>
+        <p class="text-gray-600 text-sm mt-2">
+            Made with ❤️ in Pakistan 🇵🇰
+        </p>
+    </footer>
+
+    <!-- AOS Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+        
+        // Initialize AOS Animations
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 100
+        });
+        
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+            document.body.style.overflow = document.getElementById('mobileMenu').classList.contains('active') ? 'hidden' : '';
+        }
+        
+        // Create Floating Particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+        
+        // Hide Loader on Page Load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+                createParticles();
+            }, 2000);
+        });
+        
+        // Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        // Form Submission (Demo)
+        document.querySelector('form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('شکریہ! آپ کا پیغام موصول ہو گیا ہے۔ 🎉\n\nThanks! Your message has been received.');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
